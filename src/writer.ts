@@ -73,7 +73,7 @@ export default class Writer extends Readable {
         const bytes: number [] = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024];
 
         for (const byte of bytes) {
-            let check = BigInteger.zero;
+            let check: BigInteger.BigInteger;
 
             if (value.greater(-1)) {
                 check = BigInteger(2).pow(byte * 8)
@@ -123,7 +123,7 @@ export default class Writer extends Readable {
         let okToSend = true;
 
         while (okToSend) {
-            let slice: Buffer = Buffer.alloc(0);
+            let slice: Buffer;
 
             if (this.readIndex + size > this.length) {
                 slice = this._buffer.slice(this.readIndex);
@@ -423,7 +423,7 @@ export default class Writer extends Readable {
 
             let tempValue = value << 2;
 
-            let byteCount = 0;
+            let byteCount: number;
 
             if (value <= 63) {
                 tempValue |= 0;
